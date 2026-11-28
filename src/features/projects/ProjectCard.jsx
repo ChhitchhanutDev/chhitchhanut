@@ -15,10 +15,27 @@ function QuickLink({ href, icon, children }) {
   )
 }
 
-/** variant: "spotlight" (2-column feature), "wide" (horizontal), or "default". */
+function ProjectIcon({ project, large = false }) {
+  return (
+    <span
+      className={`grid place-items-center rounded-[12px] border-2 border-ink bg-surface shadow-pixel ${
+        large ? 'size-28 sm:size-32' : 'size-16'
+      }`}
+    >
+      <PixelIcon name={project.icon} size={large ? 64 : 32} />
+    </span>
+  )
+}
+
+/**
+ * variant: "spotlight" (2-column feature), "wide" (horizontal), "tall" (sits beside the
+ * spotlight on large screens: fixed-height banner, and the body grows and adds the
+ * contribution text to match the spotlight's height), or "default".
+ */
 export default function ProjectCard({ project, onOpen, variant = 'default' }) {
   const spotlight = variant === 'spotlight'
   const wide = variant === 'wide'
+  const tall = variant === 'tall'
 
   return (
     <article
@@ -33,20 +50,16 @@ export default function ProjectCard({ project, onOpen, variant = 'default' }) {
             ? 'h-60 border-b-2 sm:h-[26rem]'
             : wide
               ? 'h-48 border-b-2 lg:h-auto lg:min-h-56 lg:w-72 lg:border-r-2 lg:border-b-0'
-              : 'min-h-48 flex-1 border-b-2'
+              : tall
+                ? 'min-h-48 flex-1 border-b-2 lg:h-56 lg:min-h-0 lg:flex-none'
+                : 'min-h-48 flex-1 border-b-2'
         }`}
         style={checkerStyle(project.color, spotlight ? 24 : 16)}
       >
         {project.image ? (
           <ProjectScreenshot project={project} fill />
         ) : (
-          <span
-            className={`grid place-items-center rounded-[12px] border-2 border-ink bg-surface shadow-pixel ${
-              spotlight ? 'size-28 sm:size-32' : 'size-16'
-            }`}
-          >
-            <PixelIcon name={project.icon} size={spotlight ? 64 : 32} />
-          </span>
+          <ProjectIcon project={project} large={spotlight} />
         )}
         <span className="absolute top-3 left-3 z-10 flex gap-1.5">
           <PixelBadge color="surface">{project.category}</PixelBadge>
@@ -59,7 +72,7 @@ export default function ProjectCard({ project, onOpen, variant = 'default' }) {
         )}
       </div>
 
-      <div className={`flex flex-col ${spotlight || wide ? 'flex-1' : ''} ${spotlight ? 'p-6' : 'p-5'}`}>
+      <div className={`flex flex-col ${spotlight || wide ? 'flex-1' : tall ? 'lg:flex-1' : ''} ${spotlight ? 'p-6' : 'p-5'}`}>
         <h3 className={`font-display leading-tight font-bold ${spotlight ? 'text-3xl' : 'text-xl'}`}>{project.title}</h3>
         {project.subtitle && <p className="mt-1 text-sm font-semibold text-ink-soft">{project.subtitle}</p>}
 
@@ -72,6 +85,7 @@ export default function ProjectCard({ project, onOpen, variant = 'default' }) {
 
         <p className={`mt-3 flex-1 text-ink-soft ${spotlight ? 'text-lg' : ''}`}>
           {spotlight && project.contribution ? `${project.summary} ${project.contribution}` : project.summary}
+          {tall && project.contribution && <span className="hidden lg:inline"> {project.contribution}</span>}
         </p>
 
         <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Tech stack">

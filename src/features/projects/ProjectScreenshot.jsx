@@ -26,11 +26,11 @@ export default function ProjectScreenshot({ project, fill = false, className = '
     )
   }
 
-  return (
+  const frame = (
     <div
       className={`flex flex-col overflow-hidden border-2 border-ink bg-surface ${
         fill
-          ? 'absolute right-[7%] bottom-0 left-[7%] h-[calc(100%-3.25rem)] rounded-t-[10px] border-b-0 transition-transform duration-200 group-hover:-translate-y-1'
+          ? 'min-h-0 rounded-t-[10px] border-b-0 transition-transform duration-200 group-hover:-translate-y-1'
           : 'rounded-[10px] shadow-pixel'
       } ${className}`}
     >
@@ -46,8 +46,18 @@ export default function ProjectScreenshot({ project, fill = false, className = '
         alt={alt}
         loading="lazy"
         decoding="async"
-        className={`w-full object-cover object-top ${fill ? 'min-h-0 flex-1' : 'aspect-[16/8]'}`}
+        className={`w-full object-cover object-top ${fill ? 'h-auto min-h-0' : 'aspect-[16/8]'}`}
       />
+    </div>
+  )
+
+  if (!fill) return frame
+
+  // In a banner: the window keeps its natural size, anchored to the bottom, and only
+  // shrinks (cropping from the bottom) when the banner is short.
+  return (
+    <div className="absolute inset-x-[7%] top-[3.25rem] bottom-0 flex flex-col justify-end">
+      {frame}
     </div>
   )
 }

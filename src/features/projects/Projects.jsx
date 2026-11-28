@@ -19,6 +19,9 @@ function bentoLayout(list) {
   const items = rest.map((project) => ({ project, variant: 'default', span: '' }))
   if (spotlight) items.unshift({ project: spotlight, variant: 'spotlight', span: 'sm:col-span-2' })
 
+  // On large screens the card beside the spotlight stretches to the spotlight's height.
+  if (spotlight && items[1]) items[1].variant = 'tall'
+
   const last = items.at(-1)
   if (!last || last.variant === 'spotlight') return items
 
