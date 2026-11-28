@@ -1,48 +1,72 @@
 # Chhitchhanut Nang — Developer Portfolio
 
-React (Vite) + Tailwind CSS v4 portfolio with a cozy pastel pixel-art look.
+My personal portfolio website. I'm a Software Developer and second-year Web Programming student at Passerelles Numériques Cambodia (PNC). This site shows my experience, the projects I've built, my skills and certificates.
+
+The design has a cozy pastel pixel-art theme inspired by retro RPG games. Sections are styled as "stages", there's a hand-drawn pixel landscape, and the buttons press down like game buttons.
+
+## What's on the site
+
+- **Home**: intro with a typing animation, my profile, what I'm currently working on (with a live progress bar), quick stats and social links
+- **About**: bio, soft skills, languages, interests, and technical skills grouped by category
+- **Experience**: a timeline of my work and education, most recent first
+- **Projects**: team and individual projects with screenshots, filters by category, and a details popup showing my role and contribution
+- **Certificates**: courses I've completed and achievements, with the original certificates attached
+- **Contact**: email, phone/Telegram, GitHub and LinkedIn
+
+## Built with
+
+- **React 19** + **Vite**
+- **Tailwind CSS v4**
+- **Simple Icons** for technology logos
+- Custom pixel-art icons and scenery drawn as SVG in code (no image files)
+- **ESLint** with React Hooks rules
+
+## Features
+
+- Fully responsive, from phones to wide desktop screens
+- Accessible: keyboard navigation, skip link, focus handling in popups and the mobile menu, screen-reader labels, and support for reduced-motion settings
+- All content lives in JSON files, separate from the components
+- Dates are calculated automatically, so "Ongoing" labels and progress bars stay accurate over time
+- Downloadable CV
+
+## Project structure
+
+```
+src/
+├── assets/        images, CV, certificates, pixel icon sprites
+├── data/          site content (profile, skills, experience, projects, credentials)
+├── config/        section order and navigation
+├── components/    reusable UI (buttons, cards, badges, modal, icons, pixel scene)
+├── features/      one folder per page section
+├── hooks/         custom React hooks
+└── lib/           helpers for colors, dates, assets and brand icons
+```
+
+## Run locally
 
 ```bash
 npm install
 npm run dev      # http://localhost:5173
 npm run build    # production build in dist/
-npm run lint     # ESLint (incl. React hooks rules)
+npm run lint     # check code with ESLint
 ```
 
-## Edit your content
-Everything lives in `src/data/*.json`, so you shouldn't need to touch any components:
+## Updating content
 
-| File | What it controls |
+All text and links are in `src/data/`:
+
+| File | Contents |
 | --- | --- |
-| `profile.json` | Name, title, bio, languages, interests, quick stats, socials (`"showInContact": false` hides one from the Contact grid), email, phone, avatar/photo & CV filenames |
-| `skills.json` | Soft skills + technical skill categories |
-| `experience.json` | `work` and `education` timeline entries. Give each a `start` and (optional) `end` as `"YYYY"`, `"YYYY-MM"` or `"YYYY-MM-DD"`; the period label, "Ongoing" badge, "Currently" card and sort order are all derived from these. Omit `end` for "Present". |
-| `projects.json` | Projects: category (drives filters), role, timeline, tags, repo/live links, `image`, `spotlight: true` for the featured one, `"liveType": "figma"` for design links (default is a website) |
-| `credentials.json` | `certificates` (with optional PDF `file`, `preview` image, verify `url`) and `achievements` |
+| `profile.json` | Name, title, bio, languages, interests, stats, contact details, socials, avatar, photo and CV |
+| `skills.json` | Soft skills and technical skill categories |
+| `experience.json` | Work and education entries, with `start` / `end` dates (`end` left out means "Present") |
+| `projects.json` | Projects with role, tags, links, screenshot, and `spotlight: true` for the featured one |
+| `credentials.json` | Certificates and achievements |
 
-Images live in `src/assets/` and are referenced by path from the JSON:
+Images and PDFs go in `src/assets/` and are referenced by path from the JSON (for example `"projects/mr-fixer.jpg"`). The theme colors and fonts are in `src/index.css`.
 
-- `profile.json` → `avatar` (pixel character), `photo` (real photo in the Player 1 card), `cvFile` (resume PDF)
-- `projects.json` → `image`, e.g. `"projects/mr-fixer.jpg"`. Add `"imageFrame": "phone"` for mobile screenshots.
+## Contact
 
-Unknown icon names or missing asset paths log a warning in the dev console.
-
-Everything in `src/assets/` is bundled, so keep large originals in `originals/` (not bundled). Keep screenshots around 1400px wide as JPG (macOS: `sips -s format jpeg -s formatOptions 82 -Z 1400 in.png --out out.jpg`).
-
-## Structure
-```
-src/
-├── assets/        avatar, resume, pixel icon sprites (pixelIcons.js)
-├── data/          JSON content
-├── config/        sections.js: section order, anchor ids, nav labels (stage numbers follow this order)
-├── components/    shared UI: PixelCard, PixelButton, PixelBadge, PixelIcon, PixelModal, PixelScene, SectionHeading, SmartLink, BrandIcon
-├── features/      one folder per page section: navbar, hero, about, experience, projects, credentials, contact, footer
-├── hooks/         useActiveSection, useDialog, useTypewriter
-└── lib/           color class maps, date helpers, asset URL resolver, brand icons
-```
-
-Add a section: create `features/<name>/`, add it to `config/sections.js`, and map its id to the component in `App.jsx`.
-Links: use `SmartLink` (or `PixelButton href=…`); it handles new-tab behaviour and the screen-reader hint.
-
-Design tokens (palette, fonts, pixel shadows) are in `src/index.css` under `@theme`. That is the only place theme colors are defined; JS refers to them as `var(--color-*)`.
-Add a new pixel icon by drawing a character grid in `src/assets/pixelIcons.js`.
+- Email: chhanuth21@gmail.com
+- GitHub: [Chhitchhanut](https://github.com/Chhitchhanut)
+- LinkedIn: [chhitchhanut-nang](https://www.linkedin.com/in/chhitchhanut-nang)
