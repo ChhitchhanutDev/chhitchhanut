@@ -1,0 +1,41 @@
+{
+  "work": [
+    {
+      "role": "Software Developer Intern",
+      "org": "NiyAI Data Co., Ltd.",
+      "start": "2026-08-01",
+      "end": "2026-12-31",
+      "location": "Phnom Penh",
+      "summary": "Building web and mobile features across a Laravel, Node.js, TypeScript and Flutter stack.",
+      "highlights": [
+        "Developed features using Laravel, JavaScript, Node.js, TypeScript and Flutter",
+        "Built REST APIs and managed MySQL databases using Prisma",
+        "Developed chat translation and language-learning features, and wrote basic automated tests",
+        "Tested and debugged applications, used Git, and took part in code reviews to improve code quality"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "role": "Associate Degree in Web Programming",
+      "org": "Passerelles Numériques Cambodia (PNC)",
+      "start": "2025",
+      "location": "Phnom Penh · On-site",
+      "summary": "Modern full-stack development and industry-standard practices, alongside professional and English training.",
+      "highlights": [
+        "~220 credits",
+        "Scored 100/100 in the SQL exam (2026)",
+        "8 team and individual projects — from Figma UI design to full-stack Node.js, Laravel and Python apps"
+      ]
+    },
+    {
+      "role": "Baccalaureate II (BAC II), Grade 12",
+      "org": "Anlong Vil High School",
+      "start": "2022",
+      "end": "2024",
+      "location": "Cambodia",
+      "summary": "High school graduation with a focus on core academic subjects.",
+      "highlights": []
+    }
+  ]
+}

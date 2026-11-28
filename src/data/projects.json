@@ -1,0 +1,210 @@
+[
+  {
+    "id": "programme-mapping",
+    "title": "Programme Mapping & Advisory Note",
+    "subtitle": "NEP Project",
+    "category": "Full-Stack",
+    "color": "mint",
+    "icon": "map",
+    "role": "Scrum Master & Full-Stack Developer",
+    "team": true,
+    "timeline": "Jul 2026",
+    "duration": "4 weeks",
+    "summary": "A web app for keeping programme info and advisory notes in one place, with status tracking.",
+    "description": "This was a project for NEP. They needed one place to store programme information and write advisory notes, instead of keeping it spread across different files. Users can add and update records and see the status of each one.",
+    "contribution": "I was the Scrum Master and also wrote code. I ran our planning, split the work between teammates and checked in on progress. On the code side I built the CRUD pages, added status tracking and made the screens work on mobile.",
+    "responsibilities": [
+      "Ran sprint planning and split up the tasks",
+      "Built the CRUD features",
+      "Added status tracking for each task",
+      "Made the pages responsive",
+      "Kept the team talking and unblocked"
+    ],
+    "tags": [
+      "Laravel full-stack",
+      "MySQL"
+    ],
+    "repo": "",
+    "live": ""
+  },
+  {
+    "id": "pp-community-report",
+    "title": "Phnom Penh Community Report",
+    "subtitle": "Community Reporting System",
+    "category": "Backend",
+    "color": "peach",
+    "icon": "shield",
+    "role": "Project Coordinator & Backend Developer",
+    "team": true,
+    "timeline": "May 18 – Jun 7, 2026",
+    "duration": "3 weeks",
+    "summary": "Citizens report problems like broken roads, flooding, illegal dumping or scams, and the authorities follow up.",
+    "description": "People in Phnom Penh often don't know where to report problems in their area. With this system they can send a report about things like damaged roads, flooding, illegal dumping, scams or unsafe places. Authorities and moderators then review each report and mark it as handled.",
+    "contribution": "I was the Project Coordinator, so I gave out tasks and made sure we hit our deadlines. I also built the login and sign-up, wrote the database migrations and seeders, and deployed the app.",
+    "responsibilities": [
+      "Built login and sign-up with Node.js, Express and MySQL",
+      "Wrote the database migrations and seeders",
+      "Deployed the app",
+      "Gave out tasks and followed up with the team"
+    ],
+    "tags": [
+      "Node.js",
+      "Express",
+      "MySQL"
+    ],
+    "repo": "https://github.com/S2-svg/PP-Community-Report-System.git",
+    "live": ""
+  },
+  {
+    "id": "mr-fixer",
+    "title": "Mr. Fixer",
+    "subtitle": "Service Marketplace Platform",
+    "category": "Full-Stack",
+    "color": "lavender",
+    "icon": "code",
+    "role": "Scrum Master & Backend Developer",
+    "team": true,
+    "timeline": "Feb 16 – Apr 4, 2026",
+    "duration": "8 weeks",
+    "summary": "An app that connects people with nearby repair workers. Think ride-hailing, but for repairs.",
+    "description": "When something breaks at home, it's hard to find someone nearby to fix it. In Mr. Fixer, a customer posts a repair request and Fixers close by can accept the job, a bit like booking a ride or ordering food.",
+    "contribution": "I was the Scrum Master and worked on the backend. I ran our Jira board, handed out tasks and kept the sprints moving. I also wrote the Node.js APIs, connected them to MySQL, and helped put the frontend and backend together and deploy them.",
+    "responsibilities": [
+      "Ran the Jira board and sprint planning",
+      "Handed out tasks and tracked deadlines",
+      "Wrote the backend APIs and connected MySQL",
+      "Helped with integration and deployment"
+    ],
+    "tags": [
+      "React.js",
+      "Node.js",
+      "Express",
+      "MySQL"
+    ],
+    "repo": "https://github.com/sokkeang168861-debug/VC1_Mr.Fixer.git",
+    "live": "https://mrfixer.chhitchhanut.site/",
+    "image": "projects/mr-fixer.jpg",
+    "spotlight": true
+  },
+  {
+    "id": "task-management",
+    "title": "Task Management System",
+    "subtitle": "Project Efficiency Tool",
+    "category": "Frontend",
+    "color": "sky",
+    "icon": "scroll",
+    "role": "Project Manager & Developer",
+    "team": true,
+    "timeline": "Dec 2025 – Jan 2026",
+    "duration": "2 weeks",
+    "summary": "Add, edit, delete and tick off tasks, then sort them by category or filter them.",
+    "description": "A simple to-do style app for keeping track of tasks. You can add, edit, delete and complete tasks, put them in categories, and filter the list so you only see what matters right now.",
+    "contribution": "I was the Project Manager and also coded. I planned how we'd work, gave out tasks and made sure we finished on time. I wrote the main task features in JavaScript and helped build the UI with HTML and CSS.",
+    "responsibilities": [],
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "repo": "https://github.com/Chhitchhanut/B8_task_management.git",
+    "live": "https://b8taskmanagement.vercel.app/",
+    "image": "projects/task-management.jpg"
+  },
+  {
+    "id": "internship-management",
+    "title": "Internship Management System",
+    "subtitle": "Algorithm Project",
+    "category": "Full-Stack",
+    "color": "butter",
+    "icon": "briefcase",
+    "role": "Full-Stack Developer",
+    "team": false,
+    "timeline": "Oct 21 – Nov 6, 2025",
+    "duration": "3 weeks",
+    "summary": "An app for managing interns, their tasks and internship programmes.",
+    "description": "Tracking interns in spreadsheets gets messy fast. This app keeps interns, their tasks and the internship programmes together, so admins can see what's going on in one place.",
+    "contribution": "I built this one by myself, frontend and backend. I wrote all the CRUD logic in Python and stored the data in SQLite.",
+    "responsibilities": [],
+    "tags": [
+      "Python",
+      "SQLite",
+      "HTML",
+      "CSS"
+    ],
+    "repo": "https://github.com/Chhitchhanut/internship-management-system-project.git",
+    "live": "",
+    "image": "projects/internship-management.jpg"
+  },
+  {
+    "id": "cleary-beauty",
+    "title": "Cleary Beauty Website",
+    "subtitle": "Responsive E-commerce UI",
+    "category": "Frontend",
+    "color": "peach",
+    "icon": "sparkle",
+    "role": "Frontend Developer",
+    "team": false,
+    "timeline": "Sep 12 – Oct 8, 2025",
+    "duration": "3 weeks",
+    "summary": "A responsive beauty product website I built from scratch, styled with SCSS.",
+    "description": "A product showcase site for a beauty brand. I wanted it to look good and be easy to browse on a phone, tablet or laptop.",
+    "contribution": "I designed and built the whole site myself. I spent most of my time on the layout and on making it responsive, and used SCSS so the styles stayed organised as the site grew.",
+    "responsibilities": [],
+    "tags": [
+      "HTML",
+      "CSS",
+      "SCSS"
+    ],
+    "repo": "https://github.com/Chhitchhanut/create-website-project.git",
+    "live": "https://create-website-project-by-chhanut.vercel.app/",
+    "image": "projects/cleary-beauty.jpg"
+  },
+  {
+    "id": "bakery-web-shop",
+    "title": "Bakery Web Shop",
+    "subtitle": "GitHub Project",
+    "category": "Frontend",
+    "color": "butter",
+    "icon": "chest",
+    "role": "Frontend Developer",
+    "team": true,
+    "timeline": "",
+    "duration": "10 days",
+    "summary": "A responsive bakery shop website that makes the products easy to browse.",
+    "description": "A shop-style website for a bakery, built by a team of three. The goal was to show the products nicely and make them easy to look through.",
+    "contribution": "I built parts of the UI with HTML and CSS, made the layouts responsive, and kept the product sections looking the same across pages.",
+    "responsibilities": [],
+    "tags": [
+      "HTML",
+      "CSS"
+    ],
+    "repo": "https://github.com/HutSreypov/Git_HTML_Project.git",
+    "live": "https://git-html-project.vercel.app/",
+    "image": "projects/bakery-web-shop.jpg"
+  },
+  {
+    "id": "e-learning-ui",
+    "title": "E-learning App UI",
+    "subtitle": "Mobile UI/UX Design",
+    "category": "UI/UX",
+    "color": "lavender",
+    "icon": "star",
+    "role": "UI/UX Designer",
+    "team": true,
+    "timeline": "May 20 – Jun 4, 2025",
+    "duration": "2 weeks",
+    "summary": "A mobile app design for an online learning platform.",
+    "description": "Our team of three designed a mobile app for online learning in Figma. We wanted it to be easy to use and fun enough that students keep coming back.",
+    "contribution": "I made wireframes and designed some of the interactive screens, and helped keep the design consistent across the app.",
+    "responsibilities": [],
+    "tags": [
+      "Figma",
+      "Prototyping"
+    ],
+    "repo": "",
+    "live": "https://www.figma.com/design/q015aK8WHMHrq0fw5oz1SJ/C2-Design-Project?node-id=77-2&t=blK8SvhuGBDuWmIz-1",
+    "image": "projects/e-learning-ui.jpg",
+    "imageFrame": "phone",
+    "liveType": "figma"
+  }
+]

@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+/* `static` emits every variable, so JS can reference var(--color-*) directly. */
+@theme static {
+  --color-cream: #FDFBF7;
+  --color-surface: #FAF5EB;
+  --color-ink: #332D2B;
+  --color-ink-soft: #574E4B;
+  --color-grass: #9CCB8F;
+  --color-grass-dark: #7FB77E;
+  --color-lavender: #D7C9F2;
+  --color-mint: #CBE6C5;
+  --color-butter: #F9E8B2;
+  --color-sky: #C6E2F5;
+  --color-peach: #F6D0C5;
+
+  /* Slightly deeper tone of each pastel, for checkerboard banners. */
+  --color-lavender-deep: #C7B5EC;
+  --color-mint-deep: #B6DBAE;
+  --color-butter-deep: #F3DC93;
+  --color-sky-deep: #ABD3EF;
+  --color-peach-deep: #F0B9AA;
+
+  /* Scenery accents */
+  --color-gold: #F2C94C;
+  --color-wood: #A9785A;
+  --color-road: #E8D7AE;
+  --color-road-stripe: #D4BF8E;
+
+  --font-display: "Fredoka", "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-screen: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Nunito", "Quicksand", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-pixel: 4px 4px 0 0 #332D2B;
+  --shadow-pixel-sm: 2px 2px 0 0 #332D2B;
+  --shadow-pixel-lg: 6px 6px 0 0 #332D2B;
+  --shadow-pixel-light: 4px 4px 0 0 #FDFBF7;
+  --shadow-pixel-light-sm: 2px 2px 0 0 #FDFBF7;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    @apply bg-cream font-body text-[17px] leading-relaxed text-ink antialiased;
+    /* Subtle pixel-dot grid */
+    background-image:
+      radial-gradient(#332d2b1f 1px, transparent 1px),
+      radial-gradient(#332d2b0d 1px, transparent 1px);
+    background-size: 16px 16px, 16px 16px;
+    background-position: 0 0, 8px 8px;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+
+  ::selection {
+    @apply bg-lavender text-ink;
+  }
+
+  :focus-visible {
+    outline: 3px dashed #332D2B;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Tactile pixel press: shift into the shadow */
+  .pixel-press {
+    @apply shadow-pixel transition-[transform,box-shadow] duration-100 ease-out;
+  }
+  .pixel-press:hover {
+    @apply translate-x-[2px] translate-y-[2px] shadow-pixel-sm;
+  }
+  .pixel-press:active {
+    @apply translate-x-[4px] translate-y-[4px] shadow-none;
+  }
+
+  .pixelated {
+    image-rendering: pixelated;
+  }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes drift {
+  from { transform: translateX(-30%); }
+  to { transform: translateX(130%); }
+}
+@keyframes pop-in {
+  /* scale only — content stays visible even if animations don't run */
+  from { transform: scale(0.96); }
+  to { transform: scale(1); }
+}
+
+@utility animate-bob { animation: bob 2.4s steps(4) infinite; }
+@utility animate-blink { animation: blink 1s steps(1) infinite; }
+@utility animate-pop { animation: pop-in 0.18s steps(3) both; }
+@utility animate-drift { animation: drift 60s linear infinite; }
+@utility animate-drift-slow { animation: drift 90s linear infinite; }
+
+/* Small uppercase label style used across cards */
+@utility eyebrow {
+  font-family: var(--font-screen);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}

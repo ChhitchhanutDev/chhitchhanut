@@ -1,0 +1,162 @@
+{
+  "softSkills": [
+    "Problem Solving",
+    "Teamwork",
+    "Management",
+    "Communication",
+    "Adaptability"
+  ],
+  "categories": [
+    {
+      "name": "Backend",
+      "icon": "code",
+      "color": "mint",
+      "skills": [
+        {
+          "name": "Node.js / Express",
+          "icons": [
+            "nodedotjs",
+            "express"
+          ]
+        },
+        {
+          "name": "TypeScript (OOP)",
+          "icons": [
+            "typescript"
+          ]
+        },
+        {
+          "name": "Python",
+          "icons": [
+            "python"
+          ]
+        },
+        {
+          "name": "PHP",
+          "icons": [
+            "php"
+          ]
+        },
+        {
+          "name": "Laravel",
+          "icons": [
+            "laravel"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "icon": "monitor",
+      "color": "lavender",
+      "skills": [
+        {
+          "name": "HTML / CSS",
+          "icons": [
+            "html5",
+            "css"
+          ]
+        },
+        {
+          "name": "JavaScript",
+          "icons": [
+            "javascript"
+          ]
+        },
+        {
+          "name": "Tailwind CSS",
+          "icons": [
+            "tailwindcss"
+          ]
+        },
+        {
+          "name": "React.js",
+          "icons": [
+            "react"
+          ]
+        },
+        {
+          "name": "SASS",
+          "icons": [
+            "sass"
+          ]
+        },
+        {
+          "name": "Flutter (Dart)",
+          "icons": [
+            "flutter",
+            "dart"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Database",
+      "icon": "database",
+      "color": "butter",
+      "skills": [
+        {
+          "name": "MySQL",
+          "icons": [
+            "mysql"
+          ]
+        },
+        {
+          "name": "SQLite",
+          "icons": [
+            "sqlite"
+          ]
+        },
+        {
+          "name": "Firebase",
+          "icons": [
+            "firebase"
+          ]
+        },
+        {
+          "name": "Prisma ORM",
+          "icons": [
+            "prisma"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tools",
+      "icon": "wrench",
+      "color": "sky",
+      "skills": [
+        {
+          "name": "GitHub",
+          "icons": [
+            "github"
+          ]
+        },
+        {
+          "name": "Jira",
+          "icons": [
+            "jira"
+          ]
+        },
+        {
+          "name": "Postman",
+          "icons": [
+            "postman"
+          ]
+        },
+        {
+          "name": "Vercel",
+          "icons": [
+            "vercel"
+          ]
+        },
+        {
+          "name": "Figma",
+          "icons": [
+            "figma"
+          ]
+        }
+      ]
+    }
+  ]
+}

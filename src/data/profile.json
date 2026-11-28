@@ -1,0 +1,75 @@
+{
+  "name": "Chhitchhanut Nang",
+  "shortName": "Chhitchhanut",
+  "title": "Software Developer",
+  "subtitle": "Year 2 · Web Programming at PNC",
+  "location": "Khan Sen Sok, Phnom Penh",
+  "status": "Open to opportunities",
+  "avatar": "avatar.svg",
+  "photo": "profile.jpg",
+  "cvFile": "resume.pdf",
+  "cvDownloadName": "Chhitchhanut-Nang-CV.pdf",
+  "tagline": "Clean code. Solid systems. I build software end to end, from the database to the screen.",
+  "bio": [
+    "I'm a second-year Web Programming student at Passerelles Numériques Cambodia (PNC) and a Software Developer Intern at NiyAI Data Co., Ltd. I work across web and mobile with React, Node.js, TypeScript, Laravel, MySQL and Flutter, plus API integration and application testing.",
+    "I enjoy building complete products: clean, responsive interfaces, REST APIs, well-designed database schemas, and the testing and deployment that make software people can rely on. On team projects I've also stepped up as Scrum Master and Project Coordinator, keeping sprints on track and deadlines met."
+  ],
+  "languages": [
+    {
+      "name": "Khmer",
+      "level": "Native"
+    },
+    {
+      "name": "English",
+      "level": "Intermediate"
+    }
+  ],
+  "interests": [
+    "Coding Projects",
+    "Strategy Games",
+    "Healthy Lifestyle",
+    "Exploring Places",
+    "Music & Podcasts",
+    "Photography"
+  ],
+  "stats": [
+    {
+      "label": "Internship",
+      "value": "4 mo"
+    },
+    {
+      "label": "Projects",
+      "value": "8"
+    },
+    {
+      "label": "SQL Exam",
+      "value": "100/100"
+    }
+  ],
+  "email": "chhanuth21@gmail.com",
+  "phone": "+855 68 254 696",
+  "socials": [
+    {
+      "label": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/Chhitchhanut"
+    },
+    {
+      "label": "LinkedIn",
+      "icon": "linkedin",
+      "url": "https://www.linkedin.com/in/chhitchhanut-nang"
+    },
+    {
+      "label": "Telegram",
+      "icon": "send",
+      "url": "https://t.me/+85568254696",
+      "showInContact": false
+    },
+    {
+      "label": "Email",
+      "icon": "mail",
+      "url": "mailto:chhanuth21@gmail.com",
+      "showInContact": false
+    }
+  ]
+}
