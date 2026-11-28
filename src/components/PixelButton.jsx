@@ -1,19 +1,19 @@
 import PixelIcon from './PixelIcon'
 import SmartLink from './SmartLink'
-import { accentBg } from '../lib/colors'
+import { accentBg, isDarkAccent } from '../lib/colors'
 
 const SIZES = {
-  xs: { text: 'px-2.5 py-1 text-sm gap-1.5 rounded-[8px]', square: 'size-8 rounded-[8px]', icon: 12 },
-  sm: { text: 'px-3 py-1.5 text-sm gap-1.5 rounded-[10px]', square: 'size-10 rounded-[8px]', icon: 14 },
-  md: { text: 'px-4 py-2.5 text-base gap-2 rounded-[10px]', square: 'size-12 rounded-[10px]', icon: 16 },
-  lg: { text: 'px-6 py-3 text-lg gap-2.5 rounded-[10px]', square: 'size-14 rounded-[10px]', icon: 20 },
+  xs: { text: 'px-2.5 py-1 text-[13px] gap-1.5 rounded-[5px]', square: 'size-8 rounded-[5px]', icon: 12 },
+  sm: { text: 'px-3 py-1.5 text-sm gap-1.5 rounded-[6px]', square: 'size-10 rounded-[6px]', icon: 14 },
+  md: { text: 'px-4 py-2 text-[15px] gap-2 rounded-[6px]', square: 'size-11 rounded-[6px]', icon: 15 },
+  lg: { text: 'px-5 py-2.5 text-base gap-2.5 rounded-[6px]', square: 'size-12 rounded-[6px]', icon: 18 },
 }
 
 /**
- * Tactile pixel button. Renders a link when `href` is set, otherwise a <button>.
- * - `color`: a pastel accent name, or "ink" for the dark primary style.
+ * Tactile bordered button. Renders a link when `href` is set, otherwise a <button>.
+ * - `color`: an accent name; "olive" and "ink" are the dark primary styles.
  * - `iconOnly`: square button showing just `icon`; give it an `aria-label`.
- * - `onDark`: cream border + shadow, for use on the dark footer.
+ * - `active`: pressed-in look, e.g. for the selected filter.
  * - `newTab`: force a link to open in a new tab (external URLs already do).
  */
 export default function PixelButton({
@@ -26,24 +26,22 @@ export default function PixelButton({
   iconOnly = false,
   iconSize,
   active = false,
-  onDark = false,
   className = '',
   children,
   ...rest
 }) {
-  const dark = color === 'ink'
+  const dark = isDarkAccent(color)
   const s = SIZES[size] ?? SIZES.md
   const classes = [
-    'pixel-press inline-flex shrink-0 items-center justify-center border-2 font-display font-semibold tracking-wide whitespace-nowrap select-none cursor-pointer',
+    'pixel-press inline-flex shrink-0 items-center justify-center border-[1.5px] border-ink font-display font-semibold whitespace-nowrap select-none cursor-pointer',
     'disabled:pointer-events-none disabled:opacity-50',
     iconOnly ? `grid place-items-center ${s.square}` : s.text,
-    dark ? 'bg-ink text-cream' : `${accentBg(color)} text-ink`,
-    onDark ? 'border-cream shadow-pixel-light hover:shadow-pixel-light-sm active:shadow-none' : 'border-ink',
-    active ? 'translate-x-[2px] translate-y-[2px] !shadow-pixel-sm' : '',
+    `${accentBg(color)} ${dark ? 'text-cream hover:brightness-110' : 'text-ink hover:brightness-[0.97]'}`,
+    active ? 'translate-x-px translate-y-px !shadow-none' : '',
     className,
   ].join(' ')
 
-  const iconColors = dark ? { k: '#FDFBF7' } : undefined
+  const iconColors = dark ? { k: '#FAF8F0' } : undefined
   const px = iconSize ?? s.icon
   const content = (
     <>

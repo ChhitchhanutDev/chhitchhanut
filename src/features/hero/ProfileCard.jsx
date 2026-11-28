@@ -20,12 +20,12 @@ export default function ProfileCard() {
           alt={`Photo of ${profile.name}`}
           width="80"
           height="96"
-          className={`h-24 w-20 shrink-0 rounded-[10px] border-2 border-ink object-cover object-top shadow-pixel-sm ${
+          className={`h-24 w-20 shrink-0 rounded-[6px] border-[1.5px] border-ink object-cover object-top shadow-pixel-sm ${
             profile.photo ? '' : 'pixelated'
           }`}
         />
         <div className="min-w-0">
-          <p className="font-display text-xl leading-tight font-bold">{profile.name}</p>
+          <p className="text-lg leading-tight font-semibold">{profile.name}</p>
           <p className="text-sm font-semibold text-ink-soft">{profile.title}</p>
           {profile.subtitle && <p className="text-sm text-ink-soft">{profile.subtitle}</p>}
         </div>
@@ -38,7 +38,7 @@ export default function ProfileCard() {
         {profile.status && (
           <InfoRow label="Status">
             <PixelBadge color="mint">
-              <span className="size-2 animate-blink rounded-full bg-ink" aria-hidden />
+              <span className="size-2 rounded-full bg-olive" aria-hidden />
               {profile.status}
             </PixelBadge>
           </InfoRow>

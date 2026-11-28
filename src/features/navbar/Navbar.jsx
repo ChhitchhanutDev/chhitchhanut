@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { PixelButton, PixelIcon } from '../../components'
-import { SECTIONS, SECTION_IDS } from '../../config/sections'
+import { PixelButton, PixelIcon, TitleBar } from '../../components'
+import { SECTIONS, SECTION_IDS, filePath } from '../../config/sections'
 import { useActiveSection } from '../../hooks/useActiveSection'
 import { useDialog } from '../../hooks/useDialog'
 import { assetUrl } from '../../lib/assets'
@@ -33,21 +33,21 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 px-3 pt-3 sm:px-6">
       <nav
         aria-label="Main"
-        className={`mx-auto flex max-w-6xl items-center gap-3 rounded-[12px] border-2 border-ink bg-surface/95 px-3 py-2 backdrop-blur transition-shadow ${
+        className={`mx-auto flex max-w-6xl items-center gap-3 rounded-[8px] border-[1.5px] border-ink bg-surface/95 px-2.5 py-2 backdrop-blur transition-shadow ${
           scrolled ? 'shadow-pixel' : 'shadow-pixel-sm'
         }`}
       >
         <a href="#home" className="flex items-center gap-2.5" aria-label={`${profile.name} — home`}>
           <img
-            src={assetUrl(profile.avatar)}
+            src={assetUrl(profile.photo ?? profile.avatar)}
             alt=""
             width="36"
             height="36"
-            className="pixelated size-9 rounded-[8px] border-2 border-ink"
+            className="object-cover object-top size-9 rounded-[6px] border-[1.5px] border-ink bg-cream"
           />
           <span className="hidden flex-col leading-none whitespace-nowrap sm:flex md:hidden lg:flex">
-            <span className="font-display text-base font-bold">{profile.name}</span>
-            <span className="text-xs font-bold text-ink-soft">{profile.title}</span>
+            <span className="text-[15px] font-semibold">{profile.name}</span>
+            <span className="mt-0.5 font-mono text-[11px] text-ink-soft">{profile.title}</span>
           </span>
         </a>
 
@@ -59,11 +59,11 @@ export default function Navbar() {
                 <a
                   href={`#${link.id}`}
                   aria-current={isActive ? 'true' : undefined}
-                  className={`flex items-center gap-1.5 rounded-[8px] border-2 px-2.5 py-1.5 font-display text-base font-medium transition-colors ${
-                    isActive ? 'border-ink bg-butter' : 'border-transparent hover:border-ink hover:bg-cream'
+                  className={`flex items-center gap-1.5 rounded-[6px] border-[1.5px] px-2.5 py-1 font-mono text-[13px] font-medium transition-colors ${
+                    isActive ? 'border-ink bg-folder' : 'border-transparent hover:border-ink hover:bg-cream'
                   }`}
                 >
-                  {isActive && <span className="animate-blink font-screen text-xs">▶</span>}
+                  {isActive && <span aria-hidden className="text-terracotta">~/</span>}
                   {link.label}
                 </a>
               </li>
@@ -86,7 +86,7 @@ export default function Navbar() {
 
       {/* Mobile drawer */}
       <div
-        className={`fixed inset-0 z-40 bg-ink/40 transition-opacity md:hidden ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+        className={`fixed inset-0 z-40 bg-ink/35 transition-opacity md:hidden ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
         onClick={() => setOpen(false)}
         aria-hidden
       />
@@ -98,41 +98,29 @@ export default function Navbar() {
         aria-label="Mobile menu"
         tabIndex={-1}
         inert={!open}
-        className={`fixed top-0 right-0 z-50 flex h-full w-72 max-w-[85vw] flex-col border-l-2 border-ink bg-surface outline-none transition-transform duration-200 md:hidden ${
+        className={`fixed top-0 right-0 z-50 flex h-full w-72 max-w-[85vw] flex-col border-l-[1.5px] border-ink bg-surface outline-none transition-transform duration-200 md:hidden ${
           open ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
-        <div className="flex items-center gap-2 border-b-2 border-ink bg-lavender px-4 py-3">
-          <PixelIcon name="map" size={18} />
-          <span className="font-display font-semibold uppercase">Menu</span>
-          <PixelButton
-            iconOnly
-            size="xs"
-            color="surface"
-            icon="close"
-            className="ml-auto"
-            aria-label="Close menu"
-            onClick={() => setOpen(false)}
-          />
-        </div>
+        <TitleBar path={filePath('menu')} onClose={() => setOpen(false)} closeLabel="Close menu" />
         <ul className="flex flex-col gap-2 p-4">
           {SECTIONS.map((link) => (
             <li key={link.id}>
               <a
                 href={`#${link.id}`}
                 onClick={() => setOpen(false)}
-                className={`flex items-center gap-3 rounded-[10px] border-2 border-ink px-3 py-2.5 font-display ${
-                  active === link.id ? 'bg-butter shadow-pixel-sm' : 'bg-cream'
+                className={`flex items-center gap-3 rounded-[6px] border-[1.5px] border-ink px-3 py-2.5 font-mono text-[14px] ${
+                  active === link.id ? 'bg-folder shadow-pixel-sm' : 'bg-cream'
                 }`}
               >
                 <PixelIcon name={link.icon} size={16} />
                 {link.label}
-                {active === link.id && <span className="ml-auto font-screen text-xs">◀</span>}
+                {active === link.id && <span aria-hidden className="ml-auto text-terracotta">◂</span>}
               </a>
             </li>
           ))}
         </ul>
-        <p className="mt-auto border-t-2 border-dashed border-ink/30 p-4 font-screen text-xs text-ink-soft">
+        <p className="mt-auto border-t-[1.5px] border-dashed border-ink/30 p-4 font-mono text-[11px] text-ink-soft">
           PRESS ESC TO CLOSE
         </p>
       </aside>

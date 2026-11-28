@@ -11,13 +11,13 @@ export default function CurrentRoleCard() {
 
   return (
     <PixelCard title="Currently" icon="briefcase" color="butter" className="lg:col-span-4">
-      <p className="font-display text-lg leading-tight font-semibold">{role.role}</p>
+      <p className="text-lg leading-tight font-semibold">{role.role}</p>
       <p className="text-sm font-semibold text-ink-soft">
         {role.org} · {formatPeriod(role)}
       </p>
       {progress !== null && (
         <div className="mt-4">
-          <div className="mb-1 flex justify-between text-sm font-bold">
+          <div className="mb-1.5 flex justify-between font-mono text-[12px] font-medium">
             <span>{progressLabel}</span>
             <span className="tabular-nums">{progress}%</span>
           </div>
@@ -27,10 +27,10 @@ export default function CurrentRoleCard() {
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={progress}
-            className="h-5 rounded-[6px] border-2 border-ink bg-cream p-[2px]"
+            className="h-4 rounded-[4px] border-[1.5px] border-ink bg-cream p-[2px]"
           >
             <div
-              className="h-full rounded-[3px] bg-[repeating-linear-gradient(90deg,var(--color-gold)_0_8px,var(--color-butter)_8px_10px)]"
+              className="h-full rounded-[2px] bg-[repeating-linear-gradient(90deg,var(--color-olive)_0_6px,var(--color-olive-muted)_6px_8px)]"
               style={{ width: `${progress}%` }}
             />
           </div>
@@ -38,7 +38,7 @@ export default function CurrentRoleCard() {
       )}
       <a
         href="#experience"
-        className="mt-4 inline-block text-sm font-bold underline decoration-2 underline-offset-4 hover:bg-butter"
+        className="mt-4 inline-block font-mono text-[12.5px] font-semibold underline decoration-[1.5px] underline-offset-4 hover:bg-folder"
       >
         See experience ▸
       </a>

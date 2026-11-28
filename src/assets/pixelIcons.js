@@ -2,14 +2,14 @@
 // '.' = transparent, other chars map to PALETTE (overridable per icon instance).
 
 export const PALETTE = {
-  k: '#332D2B', // ink
-  w: '#FFFDF8', // highlight
-  r: '#E8857A', // red
-  y: '#F2C94C', // gold
-  g: '#7FB77E', // green
-  b: '#7DB3D9', // blue
-  p: '#B9A3E3', // purple
-  n: '#A9785A', // brown
+  k: '#3A3D32', // charcoal ink
+  w: '#FAF8F0', // window surface
+  r: '#E88D84', // soft coral
+  y: '#EFE38C', // folder yellow
+  g: '#8C9A6E', // light olive
+  b: '#8FAAB3', // muted slate blue
+  p: '#B4A8C6', // dusty lilac
+  n: '#DF8A4E', // terracotta
 }
 
 export const ICONS = {

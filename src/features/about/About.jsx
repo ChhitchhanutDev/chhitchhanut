@@ -29,7 +29,7 @@ export default function About({ id, stage }) {
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <PixelCard title="Bio" icon="user" color="peach" className="lg:col-span-7">
-          <div className="space-y-3 text-[1.05rem]">
+          <div className="space-y-3 leading-relaxed">
             {profile.bio.map((p, i) => (
               <p key={i}>{p}</p>
             ))}
@@ -38,7 +38,7 @@ export default function About({ id, stage }) {
 
         <PixelCard title="Strengths" icon="star" color="butter" className="lg:col-span-5">
           <div className="space-y-5">
-            <BadgeGroup title="Soft skills" items={skills.softSkills} color="butter" />
+            <BadgeGroup title="Soft skills" items={skills.softSkills} color="folder" />
             <BadgeGroup
               title="Languages"
               items={profile.languages?.map((l) => `${l.name} · ${l.level}`)}

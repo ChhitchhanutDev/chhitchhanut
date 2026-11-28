@@ -3,7 +3,7 @@ import { accentBg } from '../lib/colors'
 import { headingId } from '../config/sections'
 
 /**
- * "Stage" banner: numbered pixel block + title, with a dashed trail to the right.
+ * Section banner: numbered tab + mono eyebrow + title, with a dashed rule to the right.
  * Pass the section `id` so the <h2> gets a matching `${id}-title` id.
  */
 export default function SectionHeading({ id, stage, eyebrow, title, icon, color = 'butter', children }) {
@@ -12,7 +12,7 @@ export default function SectionHeading({ id, stage, eyebrow, title, icon, color 
       <div className="flex items-center gap-4">
         {stage && (
           <span
-            className={`grid size-14 shrink-0 place-items-center rounded-[10px] border-2 border-ink font-display text-2xl font-bold shadow-pixel sm:size-16 sm:text-3xl ${accentBg(color)}`}
+            className={`grid size-12 shrink-0 place-items-center rounded-[8px] border-[1.5px] border-ink font-mono text-lg font-semibold shadow-pixel sm:size-14 sm:text-xl ${accentBg(color)}`}
             aria-hidden
           >
             {stage}
@@ -20,18 +20,19 @@ export default function SectionHeading({ id, stage, eyebrow, title, icon, color 
         )}
         <div className="min-w-0">
           {eyebrow && (
-            <p className="eyebrow flex items-center gap-2">
-              {icon && <PixelIcon name={icon} size={14} />}
+            <p className="eyebrow mb-0.5 flex items-center gap-2">
+              {icon && <PixelIcon name={icon} size={12} />}
+              <span aria-hidden className="text-terracotta">~/</span>
               {eyebrow}
             </p>
           )}
-          <h2 id={id ? headingId(id) : undefined} className="font-display text-3xl leading-tight font-bold sm:text-4xl">
+          <h2 id={id ? headingId(id) : undefined} className="text-3xl leading-tight font-semibold sm:text-4xl">
             {title}
           </h2>
         </div>
-        <span aria-hidden className="ml-2 hidden h-0 flex-1 border-t-4 border-dotted border-ink/25 sm:block" />
+        <span aria-hidden className="ml-2 hidden h-0 flex-1 border-t-[1.5px] border-dashed border-ink/30 sm:block" />
       </div>
-      {children && <p className="mt-3 max-w-2xl text-ink-soft sm:ml-20">{children}</p>}
+      {children && <p className="mt-3 max-w-2xl text-ink-soft sm:ml-[4.5rem]">{children}</p>}
     </header>
   )
 }

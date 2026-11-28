@@ -19,15 +19,12 @@ const ENTRIES = [
 
 const START_YEAR = Math.min(...ENTRIES.map((e) => e.year))
 
-/** Timeline track running down the middle (left on mobile). */
+/** Dashed timeline rail running down the middle (left on mobile). */
 function Road() {
   return (
     <span
       aria-hidden
-      className="absolute top-0 bottom-0 left-[22px] w-4 -translate-x-1/2 border-x-2 border-ink bg-road md:left-1/2"
-      style={{
-        backgroundImage: 'repeating-linear-gradient(180deg, transparent 0 14px, var(--color-road-stripe) 14px 22px)',
-      }}
+      className="absolute top-0 bottom-0 left-[22px] w-0 border-l-[1.5px] border-dashed border-ink/45 md:left-1/2"
     />
   )
 }
@@ -35,7 +32,7 @@ function Road() {
 function Marker({ children, color = 'surface', className = '' }) {
   return (
     <span
-      className={`relative z-10 grid size-11 place-items-center rounded-[10px] border-2 border-ink shadow-pixel-sm ${accentBg(color)} ${className}`}
+      className={`relative z-10 grid size-11 place-items-center rounded-[8px] border-[1.5px] border-ink shadow-pixel-sm ${accentBg(color)} ${className}`}
     >
       {children}
     </span>
@@ -51,7 +48,7 @@ function Milestone({ color, icon, label, className = '' }) {
           <PixelIcon name={icon} size={18} />
         </Marker>
       </div>
-      <span className="justify-self-start rounded-[8px] border-2 border-ink bg-surface px-3 py-1 font-display font-semibold shadow-pixel-sm md:col-start-3">
+      <span className="justify-self-start rounded-[4px] border-[1.5px] border-ink bg-surface px-2.5 py-1 font-mono text-[13px] font-medium shadow-pixel-sm md:col-start-3">
         {label}
       </span>
     </div>
@@ -62,12 +59,12 @@ function EntryCard({ entry }) {
   const kind = KIND[entry.kind]
   return (
     <PixelCard title={kind.label} icon={kind.icon} color={kind.color} headerRight={<PixelBadge color="surface">{entry.period}</PixelBadge>}>
-      <h3 className="font-display text-xl leading-tight font-bold">{entry.role}</h3>
-      <p className="mt-1 font-semibold text-ink-soft">
+      <h3 className="text-xl leading-tight font-semibold">{entry.role}</h3>
+      <p className="mt-1 font-medium text-ink-soft">
         {entry.org} · <span className="font-normal">{entry.location}</span>
       </p>
       {entry.current && (
-        <PixelBadge color="butter" className="mt-2">
+        <PixelBadge color="folder" className="mt-2">
           ● Ongoing
         </PixelBadge>
       )}
@@ -76,8 +73,8 @@ function EntryCard({ entry }) {
         <ul className="mt-3 space-y-1.5">
           {entry.highlights.map((h) => (
             <li key={h} className="flex gap-2 text-[15px]">
-              <span aria-hidden className="mt-[3px] shrink-0">
-                <PixelIcon name="sparkle" size={12} />
+              <span aria-hidden className="mt-[1px] shrink-0">
+                <span className="font-mono text-terracotta">▸</span>
               </span>
               <span>{h}</span>
             </li>
@@ -128,12 +125,9 @@ export default function Experience({ id, stage }) {
                     left ? 'md:col-start-3 justify-start' : 'md:col-start-1 justify-end'
                   }`}
                 >
-                  <div className="flex flex-col items-center">
-                    <span className="rounded-[8px] border-2 border-ink bg-surface px-4 py-2 font-display text-4xl font-bold shadow-pixel">
-                      {entry.year}
-                    </span>
-                    <span className="h-6 w-1.5 border-x-2 border-ink bg-wood" />
-                  </div>
+                  <span className="rounded-[6px] border-[1.5px] border-ink bg-surface px-3 py-1.5 font-mono text-3xl font-semibold tracking-tight shadow-pixel">
+                    {entry.year}
+                  </span>
                 </div>
               </li>
             )
@@ -141,7 +135,7 @@ export default function Experience({ id, stage }) {
         </ol>
 
         {/* Start */}
-        <Milestone className="mt-10" color="butter" icon="home" label={`Started · ${START_YEAR}`} />
+        <Milestone className="mt-10" color="folder" icon="home" label={`Started · ${START_YEAR}`} />
       </div>
     </section>
   )

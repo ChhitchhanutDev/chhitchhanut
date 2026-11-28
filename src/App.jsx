@@ -23,12 +23,12 @@ export default function App() {
     <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-[8px] focus:border-2 focus:border-ink focus:bg-butter focus:px-3 focus:py-2 focus:font-display"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-[6px] focus:border-[1.5px] focus:border-ink focus:bg-folder focus:px-3 focus:py-2 focus:font-mono focus:text-sm"
       >
         Skip to content
       </a>
       <Navbar />
-      <main id="main" className="mx-auto flex max-w-6xl flex-col gap-20 px-4 pt-8 sm:px-6 sm:pt-10">
+      <main id="main" className="mx-auto flex max-w-6xl flex-col gap-20 px-4 pt-8 sm:gap-24 sm:px-6 sm:pt-10">
         {SECTIONS.map(({ id }, i) => {
           const Section = COMPONENTS[id]
           return <Section key={id} id={id} stage={stageOf(i)} />

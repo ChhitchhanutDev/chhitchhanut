@@ -1,10 +1,11 @@
 import { PixelBadge, PixelButton, PixelModal } from '../../components'
+import { filePath } from '../../config/sections'
 import { liveLink } from './liveLinks'
 import ProjectScreenshot from './ProjectScreenshot'
 
 function Detail({ label, children }) {
   return (
-    <div className="rounded-[8px] border-2 border-ink bg-cream px-3 py-2">
+    <div className="rounded-[6px] border-[1.5px] border-ink bg-cream px-3 py-2">
       <dt className="eyebrow">{label}</dt>
       <dd className="font-display text-sm font-medium">{children}</dd>
     </div>
@@ -17,14 +18,14 @@ export default function ProjectModal({ project, onClose }) {
       open={Boolean(project)}
       onClose={onClose}
       title={project?.title ?? ''}
+      path={project ? filePath('projects', project.id) : ''}
       icon={project?.icon}
-      color={project?.color}
     >
       {project && (
         <>
           {project.image && <ProjectScreenshot project={project} className="mb-5" />}
           <div className="flex flex-wrap gap-2">
-            <PixelBadge color="sky">{project.category}</PixelBadge>
+            <PixelBadge color="folder">{project.category}</PixelBadge>
             <PixelBadge color={project.team ? 'lavender' : 'peach'}>
               {project.team ? 'Team project' : 'Individual project'}
             </PixelBadge>

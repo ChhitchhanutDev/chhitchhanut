@@ -17,3 +17,6 @@ export const stageOf = (index) => String(index).padStart(2, '0')
 
 /** Id of a section's <h2>, used for the section's aria-labelledby. */
 export const headingId = (sectionId) => `${sectionId}-title`
+
+/** Terminal-style path shown in title bars, e.g. filePath('projects', 'mr-fixer') → C:\PORTFOLIO\projects\mr-fixer. */
+export const filePath = (...segments) => ['C:', 'PORTFOLIO', ...segments].join('\\')

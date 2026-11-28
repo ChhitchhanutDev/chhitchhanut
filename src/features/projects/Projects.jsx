@@ -54,12 +54,13 @@ export default function Projects({ id, stage }) {
       </SectionHeading>
 
       <div className="mb-6 flex flex-wrap items-center gap-3">
-        <div role="group" aria-label="Filter projects by category" className="flex flex-wrap gap-2.5">
+        <div role="group" aria-label="Filter projects by category" className="flex flex-wrap gap-2">
           {CATEGORIES.map((c) => (
             <PixelButton
               key={c}
-              size="sm"
-              color={filter === c ? 'butter' : 'surface'}
+              size="xs"
+              color={filter === c ? 'folder' : 'surface'}
+              className="font-mono !font-medium"
               active={filter === c}
               aria-pressed={filter === c}
               onClick={() => setFilter(c)}
@@ -68,7 +69,7 @@ export default function Projects({ id, stage }) {
             </PixelButton>
           ))}
         </div>
-        <p className="ml-auto text-sm font-bold text-ink-soft" aria-live="polite">
+        <p className="ml-auto font-mono text-[12px] text-ink-soft" aria-live="polite">
           {visible.length} {visible.length === 1 ? 'project' : 'projects'}
         </p>
       </div>

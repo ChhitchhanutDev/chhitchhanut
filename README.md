@@ -2,7 +2,7 @@
 
 My personal portfolio website. I'm a Software Developer and second-year Web Programming student at Passerelles Numériques Cambodia (PNC). This site shows my experience, the projects I've built, my skills and certificates.
 
-The design has a cozy pastel pixel-art theme inspired by retro RPG games. Sections are styled as "stages", there's a hand-drawn pixel landscape, and the buttons press down like game buttons.
+The design blends a retro-OS look with soft pastel neubrutalism: a cream graph-paper background, olive title bars with terminal-style file paths (`C:\PORTFOLIO\home`), folder-yellow highlights, 1.5px charcoal borders and hard offset shadows, set in DM Sans and JetBrains Mono. Sections are numbered like stages, and buttons press down into their shadows.
 
 ## What's on the site
 
@@ -18,7 +18,7 @@ The design has a cozy pastel pixel-art theme inspired by retro RPG games. Sectio
 - **React 19** + **Vite**
 - **Tailwind CSS v4**
 - **Simple Icons** for technology logos
-- Custom pixel-art icons and scenery drawn as SVG in code (no image files)
+- Custom pixel-art icons drawn as SVG in code (no image files)
 - **ESLint** with React Hooks rules
 
 ## Features
@@ -36,7 +36,7 @@ src/
 ├── assets/        images, CV, certificates, pixel icon sprites
 ├── data/          site content (profile, skills, experience, projects, credentials)
 ├── config/        section order and navigation
-├── components/    reusable UI (buttons, cards, badges, modal, icons, pixel scene)
+├── components/    reusable UI (buttons, cards, badges, title bar, modal, icons)
 ├── features/      one folder per page section
 ├── hooks/         custom React hooks
 └── lib/           helpers for colors, dates, assets and brand icons
